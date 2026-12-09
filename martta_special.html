@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080609">
+<title>Martta — pieni pala taikaa</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+:root{--pink:#ff477e;--rose:#ff789e;--cream:#fff0f3;--muted:#b9aab0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#080609;color:var(--cream);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 50% 30%,#35101f 0%,#140a12 38%,#080609 76%)}
+#stars{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E")}
+nav{position:absolute;top:0;left:0;width:100%;padding:28px 7vw;display:flex;justify-content:space-between;align-items:center;letter-spacing:.22em;text-transform:uppercase;font-size:10px;color:#d7bfc8}
+.brand{font-weight:600;color:#fff;letter-spacing:.35em}.nav-note{opacity:.65}
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:100px 20px 70px;position:relative;isolation:isolate}
+.eyebrow{font-size:10px;letter-spacing:.42em;text-transform:uppercase;color:#ff9bb5;animation:fadeUp 1.1s .2s both}
+h1{font:500 clamp(64px,14vw,156px)/.95 'Playfair Display',serif;letter-spacing:-.055em;margin:23px 0 15px;text-shadow:0 0 50px #ff477e44;animation:fadeUp 1.2s .35s both}
+h1 em{font-weight:500;color:#ff799d}
+.sub{font-size:clamp(13px,2vw,16px);letter-spacing:.09em;color:#d6bdc7;font-weight:300;animation:fadeUp 1.2s .55s both}
+.rose-stage{width:min(440px,85vw);height:360px;position:relative;margin:0 auto 2px;display:grid;place-items:center;animation:fadeUp 1.4s .65s both}
+.rose-svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 24px #ff285d44)}
+.stem{stroke:#5f9a6b;stroke-width:4;fill:none;stroke-linecap:round;stroke-dasharray:240;stroke-dashoffset:240;animation:draw 2.4s 1.2s ease forwards}
+.leaf{fill:#38784e;stroke:#77b77b;stroke-width:1.5;transform-box:fill-box;transform-origin:center;animation:leafIn 1s 2.5s both}
+.petal{fill:url(#petal);stroke:#ff9ab3;stroke-width:1.2;transform-box:fill-box;transform-origin:center;opacity:0;animation:bloom 1.5s cubic-bezier(.16,.8,.25,1) forwards}
+.p1{animation-delay:1.6s}.p2{animation-delay:1.85s}.p3{animation-delay:2.1s}.p4{animation-delay:2.35s}.p5{animation-delay:2.6s}.p6{animation-delay:2.85s}
+.core{fill:#a91542;stroke:#ff9bb5;stroke-width:1.4;opacity:0;animation:bloom 1.2s 3s forwards}
+.glow{position:absolute;width:190px;height:190px;border-radius:50%;background:#ff326d22;filter:blur(40px);animation:pulse 4s ease-in-out infinite}
+.scroll{position:absolute;bottom:30px;font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:#a98c99;display:flex;flex-direction:column;gap:12px;align-items:center}
+.scroll:after{content:"";height:38px;width:1px;background:linear-gradient(#ff789e,transparent);animation:scrollline 2s infinite}
+.message{padding:110px 22px 130px;text-align:center;position:relative}
+.kicker{font-size:10px;letter-spacing:.38em;text-transform:uppercase;color:#ff8daa}
+.message h2{font:500 clamp(35px,6vw,65px)/1.15 'Playfair Display',serif;margin:24px auto;max-width:780px}
+.message h2 span{color:#ff789e;font-style:italic}
+.message p{max-width:540px;margin:0 auto;color:#cbbac1;line-height:2;font-weight:300;font-size:15px}
+.divider{width:70px;height:1px;background:linear-gradient(90deg,transparent,#ff789e,transparent);margin:38px auto}
+.signature{font:italic 24px 'Playfair Display',serif;color:#ff9bb5}
+.final{min-height:55vh;display:grid;place-items:center;text-align:center;padding:80px 20px;background:radial-gradient(ellipse at center,#3a1022aa,transparent 65%)}
+.final .heart{font-size:52px;display:block;filter:drop-shadow(0 0 22px #ff477e);animation:heartbeat 1.5s infinite}
+.final h2{font:500 clamp(35px,7vw,72px) 'Playfair Display',serif;margin:20px 0 12px}
+.final p{color:#cbbac1;letter-spacing:.08em;font-size:13px}
+button{margin-top:30px;border:1px solid #ff789e88;color:#ffe8ef;background:#ff477e14;padding:14px 23px;border-radius:99px;letter-spacing:.12em;text-transform:uppercase;font:500 10px 'DM Sans';cursor:pointer;transition:.3s}
+button:hover{background:#ff477e33;transform:translateY(-3px);box-shadow:0 8px 30px #ff477e22}
+footer{text-align:center;padding:25px;color:#725d67;font-size:9px;letter-spacing:.28em;text-transform:uppercase}
+.petal-fall{position:fixed;top:-30px;z-index:2;pointer-events:none;color:#ff789e;text-shadow:0 0 14px #ff477e;animation:fall linear forwards}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes bloom{0%{opacity:0;transform:scale(.05) rotate(-35deg)}65%{opacity:1;transform:scale(1.12) rotate(5deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes leafIn{from{opacity:0;transform:scale(.1) rotate(-30deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{transform:scale(.8);opacity:.5}50%{transform:scale(1.25);opacity:1}}
+@keyframes heartbeat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+@keyframes scrollline{0%,100%{transform:scaleY(.5);transform-origin:top;opacity:.4}50%{transform:scaleY(1);opacity:1}}
+@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(600deg);opacity:0}}
+@media(max-width:600px){nav{padding:22px 6vw}.rose-stage{height:300px}.message{padding:85px 24px 100px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas><div class="grain"></div>
+<nav><div class="brand">M A R T T A</div><div class="nav-note">made with love · 2026</div></nav>
+<main>
+<section class="hero">
+  <div class="eyebrow">jotain kaunista juuri sinulle</div>
+  <h1>Hei, <em>Martta.</em></h1>
+  <div class="sub">Tämä pieni maailma on tehty vain sinua varten.</div>
+  <div class="rose-stage">
+    <div class="glow"></div>
+    <svg class="rose-svg" viewBox="0 0 400 360" role="img" aria-label="Animoitu punainen ruusu">
+      <defs><radialGradient id="petal" cx="35%" cy="25%"><stop stop-color="#ffb0c2"/><stop offset=".45" stop-color="#fa4779"/><stop offset="1" stop-color="#8f123e"/></radialGradient></defs>
+      <path class="stem" d="M200 178 C202 235 194 278 207 340"/>
+      <path class="leaf" d="M199 258 C151 219 115 236 139 265 C158 286 183 275 199 258Z"/>
+      <path class="leaf" d="M201 294 C245 255 280 269 260 296 C244 316 219 308 201 294Z"/>
+      <g>
+        <path class="petal p1" d="M200 176 C128 159 137 77 194 89 C225 45 284 92 250 143 C239 165 220 177 200 176Z"/>
+        <path class="petal p2" d="M199 175 C146 139 160 55 211 75 C254 93 251 147 199 175Z"/>
+        <path class="petal p3" d="M200 176 C254 134 286 73 306 115 C323 158 262 190 200 176Z"/>
+        <path class="petal p4" d="M199 174 C135 190 106 140 138 112 C165 88 199 121 199 174Z"/>
+        <path class="petal p5" d="M200 176 C174 112 210 68 247 95 C279 119 246 167 200 176Z"/>
+        <path class="petal p6" d="M200 176 C170 160 178 121 207 118 C239 116 238 160 200 176Z"/>
+        <path class="core" d="M200 171 C185 157 191 139 207 139 C225 139 229 159 200 171Z"/>
+      </g>
+    </svg>
+  </div>
+  <div class="scroll">jatka alas</div>
+</section>
+<section class="message">
+  <div class="kicker">pieni muistutus</div>
+  <h2>Maailma on vähän <span>kauniimpi</span>, kun olet siinä.</h2>
+  <div class="divider"></div>
+  <p>Toivon, että päiväsi on täynnä naurua, pieniä yllätyksiä ja hetkiä, jotka saavat sinut hymyilemään. Muista, miten ainutlaatuinen olet — juuri tuollaisena kuin olet.</p>
+  <div class="divider"></div>
+  <div class="signature">Sinulle, Martta. ♡</div>
+</section>
+<section class="final">
+  <div><span class="heart">♥</span><h2>Olet ihana.</h2><p>Älä koskaan unohda sitä, Martta.</p><button id="surprise">Paina tästä ✨</button></div>
+</section>
+</main>
+<footer>tehty yhdelle erityiselle ihmiselle · martta</footer>
+<script>
+const canvas=document.getElementById('stars'),ctx=canvas.getContext('2d');let w,h,stars=[];
+function resize(){w=canvas.width=innerWidth;h=canvas.height=innerHeight;stars=Array.from({length:Math.min(150,Math.floor(w*h/8500))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.4+.2,a:Math.random(),s:Math.random()*.012+.003}))}
+function draw(){ctx.clearRect(0,0,w,h);for(const s of stars){s.a+=s.s;if(s.a>1||s.a<.15)s.s*=-1;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle=`rgba(255,205,220,${s.a})`;ctx.fill()}requestAnimationFrame(draw)}
+addEventListener('resize',resize);resize();draw();
+function petal(){const e=document.createElement('span');e.className='petal-fall';e.textContent=Math.random()>.5?'✿':'♥';e.style.left=Math.random()*100+'vw';e.style.fontSize=(10+Math.random()*16)+'px';e.style.setProperty('--drift',(Math.random()*180-90)+'px');e.style.animationDuration=(7+Math.random()*7)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),15000)}
+setInterval(petal,850);
+document.getElementById('surprise').addEventListener('click',()=>{for(let i=0;i<34;i++)setTimeout(petal,i*45);const b=document.getElementById('surprise');b.textContent='♡ Olet tärkeä ♡';setTimeout(()=>b.textContent='Paina tästä ✨',3000)});
+</script>
+</body></html>
